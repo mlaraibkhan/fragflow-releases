@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>fragflow — CS2 highlight videos, free and local</title>
+    <meta
+      name="description"
+      content="Point fragflow at your CS2 demo folder. It finds the aces, clutches and multi-kills, then renders them with real in-game audio. Free, local, no subscription."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <meta property="og:title" content="fragflow — CS2 highlight videos, free and local" />
+    <meta
+      property="og:description"
+      content="Finds your aces, clutches and multi-kills automatically and renders them with real in-game audio. Free, local, no subscription."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-head">
+      <div class="site-head-inner">
+        <a class="brand" href="#top" aria-label="fragflow home">
+          <img src="icon.svg" alt="" width="28" height="28" />
+          <span>fragflow</span>
+        </a>
+        <nav class="site-nav" aria-label="Sections">
+          <a href="#how">How it works</a>
+          <a href="#pacing">Pacing</a>
+          <a href="#changelog">Changelog</a>
+          <a class="nav-repo" href="https://github.com/mlaraibkhan/fragflow-releases/releases"
+            >Releases</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <p class="eyebrow reveal">Counter-Strike 2 · Windows</p>
+        <h1 class="reveal">
+          Your best rounds are<br />
+          already recorded.
+        </h1>
+        <p class="lede reveal">
+          Point fragflow at the folder your demos land in. It finds the aces, the clutches and the
+          multi-kills on its own, then renders them using the copy of CS2 you already own — so the
+          headshot pings and body hits are the real thing, not an approximation.
+        </p>
+
+        <div class="cta-row reveal">
+          <a
+            class="cta"
+            id="download"
+            href="https://github.com/mlaraibkhan/fragflow-releases/releases/latest"
+          >
+            <span class="cta-label">Download for Windows</span>
+            <span class="cta-meta" id="download-meta">Latest release · free</span>
+          </a>
+          <a class="cta-ghost" href="https://github.com/mlaraibkhan/fragflow-releases/releases">
+            All releases
+          </a>
+        </div>
+
+        <p class="fineprint reveal">
+          Free and MIT-licensed. No account, no subscription, nothing uploaded — your demos and your
+          renders never leave your machine.
+        </p>
+
+        <ol class="flow reveal" aria-label="What happens to a demo">
+          <li>demo lands in your folder</li>
+          <li>highlights detected</li>
+          <li>render</li>
+          <li class="flow-out">montage.mp4</li>
+        </ol>
+      </section>
+
+      <section class="band" id="how">
+        <h2 class="reveal">No AI, no cloud, no queue</h2>
+        <div class="grid-3">
+          <article class="reveal">
+            <h3>It reads, it doesn't guess</h3>
+            <p>
+              Kills, headshots, clutches and aces are literal events recorded inside the demo file.
+              Finding them is parsing, not inference — which is why there is nothing to host and
+              nothing to charge you for.
+            </p>
+          </article>
+          <article class="reveal">
+            <h3>Real game audio</h3>
+            <p>
+              Clips are recorded by driving the actual game engine, so what you hear is what the
+              round sounded like. Nothing is reconstructed from a sound library afterwards.
+            </p>
+          </article>
+          <article class="reveal">
+            <h3>Waiting when you open it</h3>
+            <p>
+              New demos are analysed the moment they appear, so the moments are already there. The
+              per-clip controls exist for when you disagree, not as a toll booth in front of your
+              first video.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="band" id="pacing">
+        <h2 class="reveal">The full moment, not just the kills</h2>
+        <p class="band-lede reveal">
+          Most highlight tools cut the time <em>between</em> your kills. You get four frags with the
+          connective tissue removed — no rotation, no reload, no defuse. Dense, but flat. fragflow
+          makes it your call.
+        </p>
+        <div class="modes">
+          <article class="reveal">
+            <h3>Cut to kills</h3>
+            <p>Just the action, stitched tight.</p>
+          </article>
+          <article class="reveal">
+            <h3>Full moment</h3>
+            <p>One continuous take, nothing removed.</p>
+          </article>
+          <article class="reveal is-default">
+            <span class="tag">Default</span>
+            <h3>Speed up the quiet bits</h3>
+            <p>
+              Continuous, but rotations, plants and defuses fly by. Speed adapts to the length of
+              the gap, so the pacing stays even whether you rotated for six seconds or forty.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="band" id="requires">
+        <h2 class="reveal">What you need</h2>
+        <div class="grid-2">
+          <article class="reveal">
+            <h3>To find your moments</h3>
+            <ul>
+              <li>Windows, and your demos in a folder</li>
+              <li>Nothing else — the parser ships inside the app</li>
+            </ul>
+          </article>
+          <article class="reveal">
+            <h3>To render video</h3>
+            <ul>
+              <li>CS2 installed through Steam</li>
+              <li>A GPU — recording drives the real game</li>
+              <li>
+                <a href="https://cs-demo-manager.com/">CS Demo Manager</a>, which brings HLAE and
+                FFmpeg with it
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="band" id="changelog">
+        <h2 class="reveal">What's new</h2>
+        <p class="band-lede reveal">
+          fragflow updates itself in the background and asks before restarting, so a render is never
+          cut short without warning.
+        </p>
+        <div id="releases" class="releases" aria-live="polite">
+          <p class="muted">Loading releases…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <p>MIT licensed. Built for FACEIT and Premier players who wanted their footage back.</p>
+      <p class="muted">
+        Not affiliated with Valve. Counter-Strike is a trademark of Valve Corporation.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

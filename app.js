@@ -1,0 +1,157 @@
+/*
+ * The page is static but the release data is not, so everything below is read from the
+ * GitHub API at view time. Publishing a version updates this page with no redeploy.
+ */
+const OWNER = 'mlaraibkhan';
+const REPO = 'fragflow-releases';
+const RELEASES_URL = `https://github.com/${OWNER}/${REPO}/releases`;
+
+const installerOf = (release) =>
+  (release.assets ?? []).find((asset) => asset.name.endsWith('.exe'));
+
+const formatSize = (bytes) => `${Math.round(bytes / 1024 / 1024)} MB`;
+
+const formatDate = (iso) =>
+  new Date(iso).toLocaleDateString(undefined, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+
+const escapeHtml = (text) =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+/**
+ * A deliberately small renderer for the subset of Markdown the changelog actually uses.
+ * Everything is escaped before any tag is introduced, so a release body can never inject
+ * markup into the page.
+ */
+function renderNotes(markdown) {
+  const lines = escapeHtml(markdown).split(/\r?\n/);
+  const html = [];
+  let list = null;
+
+  const closeList = () => {
+    if (list) {
+      html.push(`<ul>${list.map((item) => `<li>${inline(item)}</li>`).join('')}</ul>`);
+      list = null;
+    }
+  };
+
+  for (const line of lines) {
+    const heading = line.match(/^#{2,4}\s+(.*)$/);
+    const bullet = line.match(/^[-*]\s+(.*)$/);
+
+    if (heading) {
+      closeList();
+      html.push(`<h4>${inline(heading[1])}</h4>`);
+    } else if (bullet) {
+      list ??= [];
+      list.push(bullet[1]);
+    } else if (line.trim() === '') {
+      closeList();
+    } else if (list) {
+      // Wrapped continuation of the previous bullet.
+      list[list.length - 1] += ` ${line.trim()}`;
+    } else {
+      html.push(`<p>${inline(line.trim())}</p>`);
+    }
+  }
+
+  closeList();
+  return html.join('');
+}
+
+const inline = (text) =>
+  text
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
+
+function showLatest(release) {
+  const installer = installerOf(release);
+  if (!installer) return;
+
+  const button = document.getElementById('download');
+  const meta = document.getElementById('download-meta');
+
+  button.href = installer.browser_download_url;
+  meta.textContent = `${release.tag_name} · ${formatSize(installer.size)} · free`;
+}
+
+function renderReleases(releases) {
+  const target = document.getElementById('releases');
+
+  if (releases.length === 0) {
+    target.innerHTML = `<p class="muted">No releases published yet. <a href="${RELEASES_URL}">Watch the repo</a> to hear about the first one.</p>`;
+    return;
+  }
+
+  target.innerHTML = releases
+    .map((release) => {
+      const installer = installerOf(release);
+      const size = installer ? `<span class="release-size">${formatSize(installer.size)}</span>` : '';
+      const download = installer
+        ? `<a class="release-download" href="${installer.browser_download_url}">Download ${escapeHtml(release.tag_name)} for Windows</a>`
+        : '';
+
+      return `
+        <article class="release">
+          <div class="release-head">
+            <span class="release-version">${escapeHtml(release.tag_name)}</span>
+            <span class="release-date">${formatDate(release.published_at)}</span>
+            ${size}
+          </div>
+          <div class="release-body">${renderNotes(release.body ?? '')}</div>
+          ${download}
+        </article>`;
+    })
+    .join('');
+}
+
+async function loadReleases() {
+  const target = document.getElementById('releases');
+
+  try {
+    const response = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=10`);
+    if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+
+    const releases = (await response.json()).filter((release) => !release.draft);
+    if (releases.length > 0) showLatest(releases[0]);
+    renderReleases(releases);
+  } catch {
+    // Rate limiting is the usual cause and it is temporary, so point at the source
+    // rather than pretending there is nothing to download.
+    target.innerHTML = `<p class="muted">Could not reach GitHub just now. <a href="${RELEASES_URL}">See every release and download directly</a>.</p>`;
+  }
+}
+
+function revealOnScroll() {
+  const items = document.querySelectorAll('.reveal');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach((item) => item.classList.add('shown'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('shown');
+        observer.unobserve(entry.target);
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px' },
+  );
+
+  items.forEach((item) => observer.observe(item));
+}
+
+revealOnScroll();
+void loadReleases();
