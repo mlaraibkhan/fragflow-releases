@@ -30,8 +30,8 @@ Windows will show a **"Windows protected your PC"** warning on first run, becaus
 installer is not code-signed yet. Choose **More info → Run anyway**. Nothing is wrong;
 a signing certificate is simply something this project does not have yet.
 
-Once installed, fragflow updates itself in the background and asks before restarting,
-so a render is never cut short without warning.
+Once installed, fragflow quietly lets you know when an update is available. Download
+and install it from Settings when you are ready.
 
 ## Requirements
 
