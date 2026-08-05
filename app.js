@@ -6,6 +6,30 @@ const OWNER = 'mlaraibkhan';
 const REPO = 'fragflow-releases';
 const RELEASES_URL = `https://github.com/${OWNER}/${REPO}/releases`;
 
+/**
+ * The API allows 60 unauthenticated calls an hour per IP, and that budget is shared by
+ * everyone behind the same address. Keeping the last good answer means a visitor on a
+ * busy office or mobile network still sees a version and a working download link
+ * instead of an error, for data that only changes on release day anyway.
+ */
+const CACHE_KEY = 'fragflow:releases';
+
+const remember = (releases) => {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(releases));
+  } catch {
+    // Private browsing or a full quota. The page works without the cache.
+  }
+};
+
+const recall = () => {
+  try {
+    return JSON.parse(localStorage.getItem(CACHE_KEY) ?? 'null');
+  } catch {
+    return null;
+  }
+};
+
 const installerOf = (release) =>
   (release.assets ?? []).find((asset) => asset.name.endsWith('.exe'));
 
@@ -127,7 +151,20 @@ async function loadReleases() {
     const releases = (await response.json()).filter((release) => !release.draft);
     if (releases.length > 0) showLatest(releases[0]);
     renderReleases(releases);
+    remember(releases);
   } catch {
+    const cached = recall();
+
+    if (cached?.length) {
+      showLatest(cached[0]);
+      renderReleases(cached);
+      target.insertAdjacentHTML(
+        'beforeend',
+        `<p class="muted">GitHub is not answering right now, so this is the last copy this browser loaded. <a href="${RELEASES_URL}">Check for newer releases</a>.</p>`,
+      );
+      return;
+    }
+
     // Rate limiting is the usual cause and it is temporary, so point at the source
     // rather than pretending there is nothing to download.
     target.innerHTML = `<p class="muted">Could not reach GitHub just now. <a href="${RELEASES_URL}">See every release and download directly</a>.</p>`;
