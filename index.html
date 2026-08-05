@@ -71,6 +71,10 @@
           Free and MIT-licensed. No account, no subscription, nothing uploaded — your demos and your
           renders never leave your machine.
         </p>
+        <p class="fineprint reveal">
+          <strong>Before rendering:</strong> install CS2, PostgreSQL 17+ and CS Demo Manager.
+          <a href="#requires">Read the full setup checklist</a>.
+        </p>
 
         <ol class="flow reveal" aria-label="What happens to a demo">
           <li>demo lands in your folder</li>
@@ -138,26 +142,54 @@
 
       <section class="band" id="requires">
         <h2 class="reveal">What you need</h2>
-        <div class="grid-2">
+        <p class="band-lede reveal">
+          Finding highlights works immediately. Recording drives CS2 through CS Demo Manager, so
+          complete this checklist before your first render.
+        </p>
+        <div class="grid-3">
           <article class="reveal">
-            <h3>To find your moments</h3>
+            <h3>Included with fragflow</h3>
             <ul>
-              <li>Windows, and your demos in a folder</li>
-              <li>Nothing else — the parser ships inside the app</li>
+              <li>Demo parser and highlight detection</li>
+              <li>Remotion montage composition</li>
+              <li>No separate Node.js install for the Windows app</li>
             </ul>
           </article>
           <article class="reveal">
-            <h3>To render video</h3>
+            <h3>Install before rendering</h3>
             <ul>
-              <li>CS2 installed through Steam</li>
-              <li>A GPU — recording drives the real game</li>
               <li>
-                <a href="https://cs-demo-manager.com/">CS Demo Manager</a>, which brings HLAE and
-                FFmpeg with it
+                CS2 installed through Steam and a GPU capable of running it
+              </li>
+              <li>
+                <a href="https://cs-demo-manager.com/docs/installation#step-1-the-database"
+                  >PostgreSQL 17 or later</a
+                > with Server and Command Line Tools, running on the default port 5432
+              </li>
+              <li>
+                <a href="https://cs-demo-manager.com/docs/installation#step-3-the-application"
+                  >CS Demo Manager</a
+                > installed and connected to PostgreSQL
               </li>
             </ul>
           </article>
+          <article class="reveal">
+            <h3>Check once after installing</h3>
+            <ul>
+              <li>Add PostgreSQL's <code>bin</code> folder to PATH so <code>psql</code> works</li>
+              <li>Open a new terminal and confirm <code>csdm</code> runs</li>
+              <li>Open fragflow Settings and run the dependency check</li>
+              <li>Allow the first render to download HLAE and FFmpeg automatically</li>
+            </ul>
+          </article>
         </div>
+        <p class="band-lede reveal">
+          If <code>csdm</code> is not found, add
+          <code>C:\Users\&lt;you&gt;\AppData\Programs\CS Demo Manager</code> to PATH, then restart
+          fragflow. See the
+          <a href="https://cs-demo-manager.com/docs/installation">official CS Demo Manager setup guide</a>
+          for database and PATH troubleshooting.
+        </p>
       </section>
 
       <section class="band" id="changelog">
