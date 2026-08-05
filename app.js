@@ -100,7 +100,19 @@ const inline = (text) =>
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
 
-function showLatest(release) {
+/**
+ * The button is the one thing on the page that must never point somewhere surprising.
+ * A beta is a deliberate opt-in, so it belongs in the changelog below but not behind the
+ * download button, and a release with no installer attached cannot be offered at all.
+ */
+const downloadable = (releases) =>
+  releases.find((release) => !release.prerelease && installerOf(release));
+
+/**
+ * @param stale True when this came from the cache rather than from GitHub just now, in
+ *   which case a newer version may exist and the button must not claim otherwise.
+ */
+function showLatest(release, stale = false) {
   const installer = installerOf(release);
   if (!installer) return;
 
@@ -108,7 +120,12 @@ function showLatest(release) {
   const meta = document.getElementById('download-meta');
 
   button.href = installer.browser_download_url;
-  meta.textContent = `${release.tag_name} · ${formatSize(installer.size)} · free`;
+  meta.textContent = stale
+    ? `${release.tag_name} · ${formatSize(installer.size)} · last known`
+    : `${release.tag_name} · ${formatSize(installer.size)} · free`;
+  button.title = stale
+    ? `GitHub could not be reached, so this is the newest version this browser has seen. Check ${RELEASES_URL} for anything newer.`
+    : '';
 }
 
 function renderReleases(releases) {
@@ -123,6 +140,8 @@ function renderReleases(releases) {
     .map((release) => {
       const installer = installerOf(release);
       const size = installer ? `<span class="release-size">${formatSize(installer.size)}</span>` : '';
+      // Betas stay listed but are named as such, since the download button skips them.
+      const badge = release.prerelease ? '<span class="release-pre">pre-release</span>' : '';
       const download = installer
         ? `<a class="release-download" href="${installer.browser_download_url}">Download ${escapeHtml(release.tag_name)} for Windows</a>`
         : '';
@@ -131,6 +150,7 @@ function renderReleases(releases) {
         <article class="release">
           <div class="release-head">
             <span class="release-version">${escapeHtml(release.tag_name)}</span>
+            ${badge}
             <span class="release-date">${formatDate(release.published_at)}</span>
             ${size}
           </div>
@@ -149,14 +169,16 @@ async function loadReleases() {
     if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
 
     const releases = (await response.json()).filter((release) => !release.draft);
-    if (releases.length > 0) showLatest(releases[0]);
+    const latest = downloadable(releases);
+    if (latest) showLatest(latest);
     renderReleases(releases);
     remember(releases);
   } catch {
     const cached = recall();
 
     if (cached?.length) {
-      showLatest(cached[0]);
+      const latest = downloadable(cached);
+      if (latest) showLatest(latest, true);
       renderReleases(cached);
       target.insertAdjacentHTML(
         'beforeend',
