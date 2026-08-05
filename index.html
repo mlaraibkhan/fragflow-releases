@@ -17,6 +17,10 @@
       content="Finds your aces, clutches and multi-kills automatically and renders them with real in-game audio. Free, local, no subscription."
     />
     <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://mlaraibkhan.github.io/fragflow-releases/media/app-matches.png"
+    />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
 
@@ -30,6 +34,7 @@
           <span>fragflow</span>
         </a>
         <nav class="site-nav" aria-label="Sections">
+          <a href="#tour">See it</a>
           <a href="#how">How it works</a>
           <a href="#pacing">Pacing</a>
           <a href="#changelog">Changelog</a>
@@ -62,9 +67,7 @@
             <span class="cta-label">Download for Windows</span>
             <span class="cta-meta" id="download-meta">Latest release · free</span>
           </a>
-          <a class="cta-ghost" href="https://github.com/mlaraibkhan/fragflow-releases/releases">
-            All releases
-          </a>
+          <a class="cta-ghost" href="#tour">See it work</a>
         </div>
 
         <p class="fineprint reveal">
@@ -82,6 +85,102 @@
           <li>render</li>
           <li class="flow-out">montage.mp4</li>
         </ol>
+      </section>
+
+      <section class="band" id="tour">
+        <h2 class="reveal">A demo goes in, a montage comes out</h2>
+        <p class="band-lede reveal">
+          Four screens, and only two of them need you. Here is the whole application, start to
+          finish.
+        </p>
+
+        <figure class="media reveal">
+          <video
+            class="media-frame"
+            src="media/walkthrough.mp4"
+            poster="media/walkthrough-poster.jpg"
+            width="1280"
+            height="720"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="metadata"
+            aria-label="A walkthrough of the fragflow interface, from the dependency check to a finished montage"
+          ></video>
+          <figcaption>
+            The fragflow window itself. Recorded from the app, no gameplay footage in this clip.
+          </figcaption>
+        </figure>
+
+        <div class="shots">
+          <figure class="media reveal">
+            <img
+              class="media-frame"
+              src="media/app-matches.png"
+              width="1280"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              alt="The Matches screen: a list of matches on the left, and on the right the moments found in one Mirage match, each with its tags, kill count and timeline"
+            />
+            <figcaption>
+              <strong>Matches.</strong> Every moment it found, with the tags that earned it a place:
+              ace, 1v3 clutch, wallbang, no-scope. The bar under each one is the clip itself — solid
+              where the action is, hatched where the quiet stretch gets sped up.
+            </figcaption>
+          </figure>
+
+          <figure class="media reveal">
+            <img
+              class="media-frame"
+              src="media/app-videos.png"
+              width="1280"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              alt="The Videos screen: cards showing one render in progress with a time estimate, one queued, and three finished montages"
+            />
+            <figcaption>
+              <strong>Videos.</strong> Rendering drives CS2 one clip at a time, so it reports what it
+              is actually doing and how long is left. Finished montages export at 16:9 or cropped to
+              9:16.
+            </figcaption>
+          </figure>
+
+          <figure class="media reveal">
+            <img
+              class="media-frame"
+              src="media/app-dashboard.png"
+              width="1280"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              alt="The Dashboard screen: match count, moment count, K/D, headshot percentage, best moment, and a breakdown of moments per map"
+            />
+            <figcaption>
+              <strong>Dashboard.</strong> What is in your library and what came out of it, counted
+              from the demos rather than from a scoreboard screenshot.
+            </figcaption>
+          </figure>
+
+          <figure class="media reveal">
+            <img
+              class="media-frame"
+              src="media/app-settings.png"
+              width="1280"
+              height="840"
+              loading="lazy"
+              decoding="async"
+              alt="The Settings screen showing the dependency check: demo parser, PostgreSQL, CS Demo Manager, HLAE and FFmpeg, each with a version and a status"
+            />
+            <figcaption>
+              <strong>Settings.</strong> One dependency check tells you exactly which of the five
+              pieces is missing and what it is for, before a render can fail on it.
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="band" id="how">
@@ -103,11 +202,11 @@
             </p>
           </article>
           <article class="reveal">
-            <h3>Waiting when you open it</h3>
+            <h3>Already done when you open it</h3>
             <p>
-              New demos are analysed the moment they appear, so the moments are already there. The
-              per-clip controls exist for when you disagree, not as a toll booth in front of your
-              first video.
+              New demos are analysed the moment they appear in the folder, so the moments are waiting
+              for you. The per-clip controls are there for when you disagree, not as a toll booth in
+              front of your first video.
             </p>
           </article>
         </div>
@@ -120,22 +219,36 @@
           connective tissue removed — no rotation, no reload, no defuse. Dense, but flat. fragflow
           makes it your call.
         </p>
+
+        <!--
+          Render one round in each timing mode and drop the files into site/media as
+          pacing-cut.mp4, pacing-full.mp4 and pacing-ramp.mp4. A slot with no file behind
+          it removes itself, so the page is never broken by footage that is not there yet.
+          See site/media/README.md.
+        -->
         <div class="modes">
           <article class="reveal">
             <h3>Cut to kills</h3>
             <p>Just the action, stitched tight.</p>
+            <div class="slot" data-video="media/pacing-cut.mp4" data-label="Cut to kills"></div>
           </article>
           <article class="reveal">
             <h3>Full moment</h3>
             <p>One continuous take, nothing removed.</p>
+            <div class="slot" data-video="media/pacing-full.mp4" data-label="Full moment"></div>
           </article>
           <article class="reveal is-default">
             <span class="tag">Default</span>
             <h3>Speed up the quiet bits</h3>
             <p>
-              Continuous, but rotations, plants and defuses fly by. Speed adapts to the length of
-              the gap, so the pacing stays even whether you rotated for six seconds or forty.
+              Continuous, but rotations, plants and defuses fly by. Speed adapts to the length of the
+              gap, so the pacing stays even whether you rotated for six seconds or forty.
             </p>
+            <div
+              class="slot"
+              data-video="media/pacing-ramp.mp4"
+              data-label="Speed up the quiet bits"
+            ></div>
           </article>
         </div>
       </section>
@@ -158,18 +271,18 @@
           <article class="reveal">
             <h3>Install before rendering</h3>
             <ul>
-              <li>
-                CS2 installed through Steam and a GPU capable of running it
-              </li>
+              <li>CS2 installed through Steam and a GPU capable of running it</li>
               <li>
                 <a href="https://cs-demo-manager.com/docs/installation#step-1-the-database"
                   >PostgreSQL 17 or later</a
-                > with Server and Command Line Tools, running on the default port 5432
+                >
+                with Server and Command Line Tools, running on the default port 5432
               </li>
               <li>
                 <a href="https://cs-demo-manager.com/docs/installation#step-3-the-application"
                   >CS Demo Manager</a
-                > installed and connected to PostgreSQL
+                >
+                installed and connected to PostgreSQL
               </li>
             </ul>
           </article>
@@ -184,7 +297,7 @@
             </ul>
           </article>
         </div>
-        <p class="band-lede reveal">
+        <p class="band-note reveal">
           If <code>csdm</code> is not found, add
           <code>C:\Users\&lt;you&gt;\AppData\Programs\CS Demo Manager</code> to PATH, then restart
           fragflow. See the

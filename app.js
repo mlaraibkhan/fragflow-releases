@@ -194,5 +194,69 @@ function revealOnScroll() {
   items.forEach((item) => observer.observe(item));
 }
 
+/**
+ * Autoplay is unreliable for a clip that starts below the fold, and a video playing
+ * out of sight is wasted bandwidth either way. Start it when it comes into view, stop it
+ * when it leaves, and leave it alone entirely if the visitor asked for less motion.
+ */
+function playClipsInView() {
+  const clips = document.querySelectorAll('video[autoplay]');
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const clip of clips) {
+      clip.autoplay = false;
+      clip.loop = false;
+      clip.pause();
+    }
+    return;
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) void entry.target.play().catch(() => {});
+        else entry.target.pause();
+      }
+    },
+    { threshold: 0.25 },
+  );
+
+  clips.forEach((clip) => observer.observe(clip));
+}
+
+/**
+ * Example montages are large binaries published separately from the page, so each slot
+ * asks whether its file exists before it commits to a player. A slot with nothing behind
+ * it removes itself, so the page never advertises footage it does not have.
+ */
+async function fillClipSlots() {
+  await Promise.all(
+    [...document.querySelectorAll('.slot')].map(async (slot) => {
+      const source = slot.dataset.video;
+      const label = slot.dataset.label ?? 'Example';
+
+      try {
+        const response = await fetch(source, { method: 'HEAD' });
+        if (!response.ok) throw new Error(`${source} is not published`);
+      } catch {
+        slot.remove();
+        return;
+      }
+
+      const video = document.createElement('video');
+      video.src = source;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.setAttribute('aria-label', `${label}, rendered by fragflow from one CS2 round`);
+      slot.replaceChildren(video);
+    }),
+  );
+}
+
 revealOnScroll();
+playClipsInView();
+void fillClipSlots();
 void loadReleases();
