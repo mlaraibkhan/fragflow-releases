@@ -439,6 +439,12 @@ p {
   border-radius: 3px;
 }
 
+.release-body hr {
+  border: 0;
+  border-top: 1px solid var(--edge);
+  margin: 1.25rem 0;
+}
+
 .release-download {
   display: inline-block;
   margin-top: 1.25rem;

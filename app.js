@@ -45,8 +45,12 @@ function renderNotes(markdown) {
   for (const line of lines) {
     const heading = line.match(/^#{2,4}\s+(.*)$/);
     const bullet = line.match(/^[-*]\s+(.*)$/);
+    const rule = /^-{3,}$/.test(line.trim());
 
-    if (heading) {
+    if (rule) {
+      closeList();
+      html.push('<hr>');
+    } else if (heading) {
       closeList();
       html.push(`<h4>${inline(heading[1])}</h4>`);
     } else if (bullet) {
