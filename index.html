@@ -75,8 +75,8 @@
           renders never leave your machine.
         </p>
         <p class="fineprint reveal">
-          <strong>Before rendering:</strong> install CS2, PostgreSQL 17+ and CS Demo Manager.
-          <a href="#requires">Read the full setup checklist</a>.
+          <strong>Before rendering:</strong> install CS2 through Steam. fragflow brings
+          everything else. <a href="#requires">Read the full setup checklist</a>.
         </p>
 
         <ol class="flow reveal" aria-label="What happens to a demo">
@@ -173,7 +173,7 @@
               height="840"
               loading="lazy"
               decoding="async"
-              alt="The Settings screen showing the dependency check: demo parser, PostgreSQL, CS Demo Manager, HLAE and FFmpeg, each with a version and a status"
+              alt="The Settings screen showing the dependency check: demo parser, Counter-Strike 2, the CS2 plugin, HLAE and FFmpeg, each with a status"
             />
             <figcaption>
               <strong>Settings.</strong> One dependency check tells you exactly which of the five
@@ -256,8 +256,8 @@
       <section class="band" id="requires">
         <h2 class="reveal">What you need</h2>
         <p class="band-lede reveal">
-          Finding highlights works immediately. Recording drives CS2 through CS Demo Manager, so
-          complete this checklist before your first render.
+          Finding highlights works immediately. Recording drives CS2 on your own machine, so
+          complete this short checklist before your first render.
         </p>
         <div class="grid-3">
           <article class="reveal">
@@ -272,25 +272,12 @@
             <h3>Install before rendering</h3>
             <ul>
               <li>CS2 installed through Steam and a GPU capable of running it</li>
-              <li>
-                <a href="https://cs-demo-manager.com/docs/installation#step-1-the-database"
-                  >PostgreSQL 17 or later</a
-                >
-                with Server and Command Line Tools, running on the default port 5432
-              </li>
-              <li>
-                <a href="https://cs-demo-manager.com/docs/installation#step-3-the-application"
-                  >CS Demo Manager</a
-                >
-                installed and connected to PostgreSQL
-              </li>
+              <li>That is all — fragflow ships its own CS2 plugin and fetches HLAE and FFmpeg</li>
             </ul>
           </article>
           <article class="reveal">
             <h3>Check once after installing</h3>
             <ul>
-              <li>Add PostgreSQL's <code>bin</code> folder to PATH so <code>psql</code> works</li>
-              <li>Open a new terminal and confirm <code>csdm</code> runs</li>
               <li>Open fragflow Settings and run the dependency check</li>
               <li>Keep Steam running and signed in while recording</li>
               <li>Allow internet access when the first render downloads HLAE and FFmpeg</li>
@@ -298,11 +285,10 @@
           </article>
         </div>
         <p class="band-note reveal">
-          If <code>csdm</code> is not found, add
-          <code>C:\Users\&lt;you&gt;\AppData\Programs\CS Demo Manager</code> to PATH, then restart
-          fragflow. See the
-          <a href="https://cs-demo-manager.com/docs/installation">official CS Demo Manager setup guide</a>
-          for database and PATH troubleshooting.
+          fragflow adds its plugin to CS2 just before a render and removes it again as the game
+          loads, so your install is left exactly as it was. Recording needs the
+          <code>-insecure</code> launch option, which fragflow passes itself — you never play
+          online in this mode.
         </p>
       </section>
 
